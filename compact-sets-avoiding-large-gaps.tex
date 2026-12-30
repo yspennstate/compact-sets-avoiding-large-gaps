@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[font=small,margin=1em]{caption}
+\usepackage{longtable,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How much of a compact set can avoid spanning large gaps?},pdfauthor={Yitzchak Shmalo}}
+\emergencystretch=1em
+\pagestyle{plain}
+\interfootnotelinepenalty=10000
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+
+\title{\LARGE\bfseries How much of a compact set can avoid spanning large gaps?}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T$ be a compact subset of an interval of length $D$ and let $|T|=m>0$. We look for a large subset $T'$ of $T$
+such that no two points $s<t$ of $T'$ are separated by a gap of $T$ of length at least $a(t-s)$, where $0<a<1$ is given.
+We prove that there is such a compact set $T'$ with $|T'|\ge m(m/D)^{(2\log2)/a}$. The constant $2\log 2$ cannot be
+lowered: the smallest exponent that is possible in such a bound is $(2\log 2)/a+O(1)$ as $a\to0$. The proof deletes a
+window on a random side of each gap and counts the windows with Riesz's one-sided maximal functions. Sets with
+periodically spaced gaps at many scales show that the exponent is sharp.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Two points of a compact set on the line may be far apart because much of the interval between them is missing. We ask
+how much of the set can be kept if every single gap between two retained points has to be short compared with their
+distance. The requirement is imposed on all pairs at once, including pairs that are arbitrarily close together.
+
+Let \phantomsection\label{nt:T}$T\subset\R$ be compact, contained in an interval of length \phantomsection\label{nt:D}$D$, and let \phantomsection\label{nt:m}$m=|T|>0$, where $|\cdot|$ is
+Lebesgue measure. Fix \phantomsection\label{nt:a}$0<a<1$. A \emph{gap} \phantomsection\label{nt:G}$G$ of $T$ is a bounded component of $\R\setminus T$. We call a set
+\phantomsection\label{nt:S}$S\subset T$ \emph{admissible} if
+\begin{equation}\label{eq:adm}
+ |G|<a\,(t-s)\qquad\text{for all $s<t$ in $S$ and all gaps $G\subset(s,t)$ of $T$.}
+\end{equation}
+The gaps are those of the original set $T$, not of $S$.
+
+\begin{theorem}\label{thm:main}
+There is a compact admissible set \phantomsection\label{nt:Tp}$T'\subset T$ with
+\begin{equation}\label{eq:main}
+ |T'|\ge m\Bigl(\frac mD\Bigr)^{(2\log2)/a}.
+\end{equation}
+\end{theorem}
+
+For $0<a<1$ let \phantomsection\label{nt:beta}$\beta(a)$ be the infimum of the numbers $\beta\ge0$ for which there are \phantomsection\label{nt:cC}positive constants $c$ and $C$,
+depending on $a$ and $\beta$, such that every compact $T$ as above has an admissible measurable subset of measure at least
+$c\,m(m/(CD))^\beta$.
+
+\begin{theorem}\label{thm:sharp}
+For $0<a<1$,
+\[
+ \frac{\log2}{-\log(1-a/2)}-1\le\beta(a)\le\frac{2\log2}a .
+\]
+In particular $\beta(a)=(2\log2)/a+O(1)$ as $a\to0$.
+\end{theorem}
+
+The first set that comes to mind for a lower bound is obtained by removing the middle interval of relative length $a$ from every
+interval, many times. It shows only that $\beta(a)\ge\log2/(-\log(1-a))$, which is half of the true value for small $a$. In that set an
+admissible subset has to give up half of the measure at each step in return for the removal of a proportion $a$. If
+instead gaps are placed periodically with period $p$ and length $ap/2$, then two points on different sides of a gap have
+to be at distance more than $p/2$. An admissible set can keep half of every period, or every second period, and it cannot
+do essentially better than one half, although only a proportion $a/2$ has been removed (Figure~\ref{fig:periodic}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/periodic.pdf}
+\caption{Periodic gaps of length $g=ap/2$. Points on two sides of a gap have to be at distance more than $g/a=p/2$.
+Trimming every component and omitting every second one both keep about half of the measure.}
+\label{fig:periodic}
+\end{figure}
+
+A question of this kind arises when a map on $T$ is known to satisfy a lower bound for the distance of two image points
+unless a large gap lies between the two points. It is then natural to pass to a subset on which the bound holds for all
+pairs, as in the theorems of Jones \cite{Jones} and of David and Schul \cite{DS} on large sets on which a Lipschitz map is
+bi-Lipschitz or close to a projection. The following consequence needs no bound on the number of maps.
+
+\begin{corollary}\label{cor:maps}
+For each $\lambda$ in an index set let \phantomsection\label{nt:maps}$f_\lambda:T\to Y_\lambda$ be a map into a metric space with metric $d_\lambda$, and let
+$L_\lambda>0$. Suppose that for all $\lambda$ and all $s<t$ in $T$ with $d_\lambda(f_\lambda(s),f_\lambda(t))<L_\lambda(t-s)$ there is a gap of
+$T$ in $(s,t)$ of length at least $a(t-s)$. Then there is a compact set $T'\subset T$ that satisfies \eqref{eq:main} and
+\[
+ d_\lambda(f_\lambda(s),f_\lambda(t))\ge L_\lambda(t-s)\qquad\text{for all $\lambda$ and all $s<t$ in $T'$.}
+\]
+\end{corollary}
+
+\begin{proof}
+The set of Theorem~\ref{thm:main} has this property, since a pair that violates the inequality violates \eqref{eq:adm}.
+\end{proof}
+
+The size of gaps at many scales is also the subject of porosity. Shmerkin \cite{Shm} gave a bound for the packing dimension
+of mean porous measures that is asymptotically sharp for small porosity, with an entropy estimate over dyadic cells. In both problems a set
+or measure with many gaps of relative size $a$ has to be small. Here the bound concerns the integral over $T$ of the number of
+nearby gaps, for a set of positive measure, and it holds with a constant that is sharp as $a\to0$ (Lemma~\ref{lem:count}).
+
+\section{Counting windows}\label{sec:count}
+
+Replacing the interval by the smallest one that contains $T$ does not increase $D$, so we may assume that \phantomsection\label{nt:J}$J=[\min T,\max T]$ has length
+$D$. Then $J\setminus T$ is the disjoint union of the gaps, of which there are at most countably many. For a gap $G=(l,r)$ let
+\phantomsection\label{nt:w}$w_G=(\frac1a-1)|G|$ and define the two \emph{windows} (Figure~\ref{fig:window})
+\phantomsection\label{nt:W}%
+\[
+ W_G^-=[l-w_G,l],\qquad W_G^+=[r,r+w_G].
+\]
+If $s<t$ in $T$ and a gap $G\subset(s,t)$ satisfies $|G|\ge a(t-s)$, then $(l-s)+(t-r)=t-s-|G|\le w_G$, so
+\begin{equation}\label{eq:both}
+ s\in W_G^-\quad\text{and}\quad t\in W_G^+ .
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/window.pdf}
+\caption{A gap $G$ and its two windows. A pair that is excluded because of $G$ has one point in each window.}
+\label{fig:window}
+\end{figure}
+
+For $x\in T$ let \phantomsection\label{nt:Nx}$N(x)$ be the number of pairs $(G,\pm)$ with $x\in W_G^\pm$.
+
+\begin{lemma}\label{lem:count}
+We have
+\[
+ \int_TN(x)\,dx\le\frac2a\,m\log\frac Dm ,
+\]
+with strict inequality unless $m=D$ or the left side is zero.
+\end{lemma}
+
+\begin{proof}
+Let
+\phantomsection\label{nt:M}%
+\[
+ M^-(y)=\sup_{r>0}\frac{|T\cap[y-r,y]|}r,\qquad M^+(y)=\sup_{r>0}\frac{|T\cap[y,y+r]|}r
+\]
+be the one-sided maximal functions of the indicator of $T$. If $G=(l,r)$ is a gap and $y\in G$, then
+\begin{equation}\label{eq:onegap}
+ |T\cap W_G^-|=|T\cap[l-w_G,y]|\le(y-l+w_G)M^-(y)\le\frac{|G|}aM^-(y),
+\end{equation}
+since $y-l+w_G<|G|+w_G=|G|/a$. Average over $y\in G$, treat $W_G^+$ in the same way, and sum over the gaps. This gives
+\begin{equation}\label{eq:maxsum}
+ \int_TN(x)\,dx=\sum_G\bigl(|T\cap W_G^-|+|T\cap W_G^+|\bigr)\le\frac1a\int_{J\setminus T}(M^-+M^+)\,dy .
+\end{equation}
+By Riesz's rising sun lemma \cite{Riesz}, for $\theta>0$ the set \phantomsection\label{nt:E}$E_\theta=\{M^->\theta\}$ satisfies $|E_\theta|=\theta^{-1}|T\cap E_\theta|\le m/\theta$. If
+$\theta<1$, then $E_\theta$ contains almost every point of $T$ by Lebesgue's density theorem. Hence
+$|E_\theta\cap(J\setminus T)|\le\min(D-m,\,m/\theta-m)$. The two terms are equal for $\theta=m/D$, and $M^-\le1$, so
+\[
+ \int_{J\setminus T}M^-dy\le\int_0^{m/D}(D-m)\,d\theta+\int_{m/D}^1\Bigl(\frac m\theta-m\Bigr)d\theta
+ =m\log\frac Dm .
+\]
+The same bound holds for $M^+$, and the lemma follows. If the left side of \eqref{eq:maxsum} is positive, then some window has positive
+measure in $T$. For its gap the last inequality in \eqref{eq:onegap} is strict for all $y\in G$, or the corresponding one for $M^+$ is, and
+so \eqref{eq:maxsum} is strict.
+\end{proof}
+
+\section{Random deletion}\label{sec:delete}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $m=D$, then the closed set $T$ is all of $J$, and $T'=T$ is admissible. Let $m<D$. For each gap $G$ independently choose
+one of the windows $W_G^-$, $W_G^+$ with probability $\frac12$ each, and delete it. Let $S$ be the set of the points of $T$ that are not
+deleted. By \eqref{eq:both} every outcome $S$ is admissible. The windows $W_G^-$ and $W_G^+$ are disjoint, so a point $x$ lies in at most one
+window of each gap, and it survives with probability $2^{-N(x)}$, where $2^{-\infty}=0$. By Tonelli's theorem, Jensen's inequality for the convex
+function $2^{-v}$ and Lemma~\ref{lem:count}, the expected measure of $S$ is
+\[
+ \int_T2^{-N(x)}dx\ge m\,2^{-\frac1m\int_TN}>m\,2^{-\frac2a\log\frac Dm}=m\Bigl(\frac mD\Bigr)^{(2\log2)/a}.
+\]
+The second inequality is strict by Lemma~\ref{lem:count}, or because $m<D$ if $\int_TN=0$. So the measure of $S$ exceeds the right side for some
+outcome, and by inner regularity the same is true for some compact subset $T'$ of $S$. A subset of an admissible set is admissible.
+\end{proof}
+
+The upper bound for $\beta(a)$ in Theorem~\ref{thm:sharp} is a consequence of Theorem~\ref{thm:main}.
+
+\section{Periodic gaps at many scales}\label{sec:sharp}
+
+\subsection{The sets}
+
+Fix $0<a<1$ and integers \phantomsection\label{nt:k}$k\ge2$ and \phantomsection\label{nt:n}$n\ge1$. Start from the interval $[0,1]$ of generation $0$. For
+$j=1,\dots,n$ divide every interval of generation $j-1$ as follows. If its length is \phantomsection\label{nt:ell}$\ell_{j-1}$, put
+\phantomsection\label{nt:p}%
+\begin{equation}\label{eq:pj}
+ p_j=\frac{\ell_{j-1}}{k-a/2},\qquad \ell_j=\Bigl(1-\frac a2\Bigr)p_j ,
+\end{equation}
+and keep $k$ closed intervals of length $\ell_j$, the first and the last at the two ends, separated by $k-1$ gaps of length $\frac a2p_j$. The total
+length is $k\ell_j+(k-1)\frac a2p_j=(k-\frac a2)p_j=\ell_{j-1}$, as it should be. The kept intervals are those of generation $j$, and \phantomsection\label{nt:Tn}$T_n$ is the
+union of the intervals of generation $n$. We have $D=1$ and
+\begin{equation}\label{eq:mass}
+ |T_n|=\Bigl(\frac{k(1-a/2)}{k-a/2}\Bigr)^n\ge\Bigl(1-\frac a2\Bigr)^n .
+\end{equation}
+Define $p_{n+1}$ by \eqref{eq:pj} as well. Since $\ell_j<p_j$ and $k-\frac a2\ge\frac k2$,
+\begin{equation}\label{eq:ratio}
+ p_{j+1}\le\frac{2p_j}k .
+\end{equation}
+
+\subsection{One generation}
+
+\begin{lemma}\label{lem:half}
+Let $S\subset T_n$ be admissible, let $1\le j\le n$, and let \phantomsection\label{nt:H}$H$ be a subinterval, of length $h$, of an interval of generation $j-1$. For each interval $Q$ of
+generation $j$ let \phantomsection\label{nt:hQ}$h_Q$ be the length of the smallest interval containing $S\cap H\cap Q$, and $h_Q=0$ if this set is empty. Then
+\[
+ \sum_Qh_Q\le\tfrac12h+\tfrac12p_j ,
+\]
+and at most $h/p_j+2$ of the intervals $Q$ meet $H$.
+\end{lemma}
+
+\begin{proof}
+The left ends of the intervals $Q$ in one interval of generation $j-1$ form a progression with difference $p_j$, which gives the second statement.
+Number these intervals from left to right, and let $i_1<\dots<i_q$ be the numbers of those that meet $S\cap H$. If $q=0$ there is nothing to prove.
+Consider two consecutive ones, $i<i'$. A point $s\in S$ in the first and a point $t\in S$ in the second are separated by a gap of length
+$\frac a2p_j$, so $t-s>\frac12p_j$ by \eqref{eq:adm}. They are also separated by $i'-i-1$ complete periods, so $t-s\ge(i'-i-1)p_j$. In both cases
+$i'-i=1$ and $i'-i\ge2$ this gives
+\[
+ t-s\ge\tfrac12(i'-i)\,p_j .
+\]
+Let \phantomsection\label{nt:L}$L$ be the length of the smallest interval containing $S\cap H$. The smallest intervals containing the sets $S\cap H\cap Q$ lie in it, and by the last inequality
+the spaces between them have total length at least $\frac12(i_q-i_1)p_j$. Since $L\le(i_q-i_1+1)p_j$ and $L\le h$,
+\[
+ \sum_Qh_Q\le L-\tfrac12(i_q-i_1)p_j\le L-\tfrac12(L-p_j)\le\tfrac12h+\tfrac12p_j .\qedhere
+\]
+\end{proof}
+
+\subsection{All generations}
+
+\begin{lemma}\label{lem:all}
+If $S\subset T_n$ is measurable and admissible, then $|S|\le3\bigl(\frac12+\frac4k\bigr)^n$.
+\end{lemma}
+
+\begin{proof}
+For $0\le j\le n$ let \phantomsection\label{nt:F}$F_j(h)$ be the supremum of $|S\cap H|$ over all measurable admissible $S\subset T_n$ and all subintervals $H$ of length $h$ of
+intervals of generation $j$. We show that
+\begin{equation}\label{eq:F}
+ F_j(h)\le\alpha_j(h+2p_{j+1}),\qquad \alpha_j=\Bigl(\frac12+\frac4k\Bigr)^{n-j}.
+\end{equation}
+This is clear for $j=n$. Suppose that it holds for $j+1$ and write $p=p_{j+1}$. By Lemma~\ref{lem:half}, the induction hypothesis and
+\eqref{eq:ratio},
+\[
+ F_j(h)\le\alpha_{j+1}\Bigl(\frac h2+\frac p2+\Bigl(\frac hp+2\Bigr)2p_{j+2}\Bigr)
+ \le\alpha_{j+1}\Bigl(\Bigl(\frac12+\frac4k\Bigr)h+\Bigl(\frac12+\frac8k\Bigr)p\Bigr)\le\alpha_j(h+2p).
+\]
+This proves \eqref{eq:F}. Now take $j=0$ and $h=1$, and note that $p_1\le1$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:sharp}]
+Let $\beta$, $c$ and $C$ be as in the definition of $\beta(a)$. By \eqref{eq:mass} and Lemma~\ref{lem:all},
+\[
+ c\,C^{-\beta}\Bigl(1-\frac a2\Bigr)^{(1+\beta)n}\le c\,|T_n|\Bigl(\frac{|T_n|}C\Bigr)^\beta\le3\Bigl(\frac12+\frac4k\Bigr)^n
+\]
+for all $n$. Taking logarithms, dividing by $n$ and letting $n\to\infty$ gives
+$(1+\beta)\bigl(-\log(1-\frac a2)\bigr)\ge\log2-\log(1+\frac8k)$. Let $k\to\infty$. For the last statement of the theorem use
+$-\log(1-x)\le x/(1-x)$ with $x=a/2$, which shows that the lower bound is at least $(2\log2)/a-1-\log2$.
+\end{proof}
+
+\section{A finite check}\label{sec:check}
+
+Figure~\ref{fig:exponent} compares the bounds. The program \texttt{gaps.py} computes both sides of Lemma~\ref{lem:count} for finite unions of intervals. For the sets of
+Section~\ref{sec:sharp} with $k=40$, $n=3$ and $a=0.02$ the quotient of the two sides is $0.985$, so the lemma is nearly an equality for these sets.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/exponent.pdf}
+\caption{Bounds for $a\beta(a)$: the upper bound $2\log2$, the lower bound of Theorem~\ref{thm:sharp} from periodic gaps, and the lower bound
+from middle gaps.}
+\label{fig:exponent}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item What is $\beta(a)$ for a fixed $a$? For $a$ close to $1$ the two bounds are far apart, and the middle gaps are better than the periodic ones. The choice
+of one side for each gap is wasteful when the windows of several gaps overlap.
+\item Are there sets for which $m(m/D)^{\beta(a)}$ is attained up to a constant? Lemma~\ref{lem:all} loses a factor $1+8/k$ in each generation, so
+the sets used here depend on the exponent one wants to exclude.
+\item \phantomsection\label{nt:dim}Let $T\subset\R^d$ be a compact subset of a cube, and call $S\subset T$ admissible if for all $s,t\in S$ no ball that misses $T$ and whose center lies on the
+segment from $s$ to $t$ has radius at least $a|t-s|$. For $0<a<1/2$, how large an admissible subset must exist? The one-sided maximal functions, on which the
+sharp constant rests, have no analogue here.
+\end{enumerate}
+
+\section*{Code and data availability}
+\sloppy The program \texttt{gaps.py}, which draws the figures and makes the finite check, and its output \texttt{gaps.out} accompany this paper at
+\url{https://github.com/yspennstate/compact-sets-avoiding-large-gaps}. The proofs use no computation. Math Brain, a shared research memory, is described at
+\url{https://github.com/yspennstate/math-brain-public}, and its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected
+to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and
+methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant
+number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\par\endgroup
+This paper is part of a broader research project on the use of AI systems to prove mathematical results. OpenAI Codex agents
+(GPT-6.3 Astra) posed the problem, proved a bound with exponent $C/a$ for an unspecified constant $C$ by an entropy argument on dyadic
+grids, and proposed the example with middle gaps and Corollary~\ref{cor:maps}. One of them pointed out the relation to \cite{Shm}. A Claude Opus 5.6 (Anthropic) agent stated and proved
+Theorems~\ref{thm:main} and~\ref{thm:sharp} in the form given here, wrote and ran the program and drafted the text. The rising sun lemma is due to Riesz \cite{Riesz}.
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{DS} G.~C.~David and R.~Schul, Quantitative decompositions of Lipschitz mappings into metric spaces, \emph{Trans. Amer. Math. Soc.} \textbf{376} (2023), 5521--5571. \href{https://doi.org/10.1090/tran/8930}{doi:10.1090/tran/8930}.
+\href{https://arxiv.org/abs/2002.10318}{arXiv:2002.10318}.
+\bibitem{Jones} P.~W.~Jones, Lipschitz and bi-Lipschitz functions, \emph{Rev. Mat. Iberoamericana} \textbf{4} (1988), 115--121.
+\href{https://doi.org/10.4171/rmi/65}{doi:10.4171/rmi/65}.
+\bibitem{Riesz} F.~Riesz, Sur un th\'eor\`eme de maximum de MM.\ Hardy et Littlewood, \emph{J. London Math. Soc.} \textbf{7} (1932), 10--13.
+\href{https://doi.org/10.1112/jlms/s1-7.1.10}{doi:10.1112/jlms/s1-7.1.10}.
+\bibitem{Shm} P.~Shmerkin, The dimension of weakly mean porous measures: a probabilistic approach, \emph{Int. Math. Res. Not. IMRN} (2012),
+no.~9, 2010--2033. \href{https://arxiv.org/abs/1010.1394}{arXiv:1010.1394}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026.
+\url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+{\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$T$ & compact subset of the line & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:T]{p.~\pageref*{nt:T}}\\[4pt]
+$D$ & length of an interval containing $T$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:D]{p.~\pageref*{nt:D}}\\[4pt]
+$m$, $|\cdot|$ & Lebesgue measure of $T$; Lebesgue measure & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:m]{p.~\pageref*{nt:m}}\\[4pt]
+$a$ & forbidden relative size of a gap & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:a]{p.~\pageref*{nt:a}}\\[4pt]
+$G$ & gap, a bounded component of $\R\setminus T$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:G]{p.~\pageref*{nt:G}}\\[4pt]
+$S$ & admissible subset; in the deletion argument the set of surviving points & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:S]{p.~\pageref*{nt:S}}\\[4pt]
+$T'$ & compact admissible subset & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:Tp]{p.~\pageref*{nt:Tp}}\\[4pt]
+$\beta(a)$ & smallest possible exponent & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:beta]{p.~\pageref*{nt:beta}}\\[4pt]
+$c$, $C$ & positive constants in the definition of $\beta(a)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:cC]{p.~\pageref*{nt:cC}}\\[4pt]
+$f_\lambda$, $Y_\lambda$, $d_\lambda$, $L_\lambda$ & family of maps; target spaces; their metrics; constants in the lower bounds & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:maps]{p.~\pageref*{nt:maps}}\\[4pt]
+$J$ & smallest interval containing $T$ & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[nt:J]{p.~\pageref*{nt:J}}\\[4pt]
+$w_G$ & length $(\frac1a-1)|G|$ of a window & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[nt:w]{p.~\pageref*{nt:w}}\\[4pt]
+$W_G^-$, $W_G^+$ & left and right window of $G$ & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[nt:W]{p.~\pageref*{nt:W}}\\[4pt]
+$N(x)$ & number of windows containing $x$ & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[nt:Nx]{p.~\pageref*{nt:Nx}}\\[4pt]
+$M^-$, $M^+$ & one-sided maximal functions of the indicator of $T$ & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[nt:M]{p.~\pageref*{nt:M}}\\[4pt]
+$E_\theta$ & set where $M^-$ exceeds $\theta$ & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[nt:E]{p.~\pageref*{nt:E}}\\[4pt]
+$k$ & number of parts of an interval in the next generation & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[nt:k]{p.~\pageref*{nt:k}}\\[4pt]
+$n$ & number of generations & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[nt:n]{p.~\pageref*{nt:n}}\\[4pt]
+$\ell_j$ & length of the intervals of generation $j$ & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[nt:ell]{p.~\pageref*{nt:ell}}\\[4pt]
+$p_j$ & period in generation $j$ & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[nt:p]{p.~\pageref*{nt:p}}\\[4pt]
+$T_n$ & union of the intervals of generation $n$ & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[nt:Tn]{p.~\pageref*{nt:Tn}}\\[4pt]
+$H$, $h$ & interval inside one generation; its length & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[nt:H]{p.~\pageref*{nt:H}}\\[4pt]
+$Q$, $h_Q$ & interval of the next generation; length of the smallest interval containing $S\cap H\cap Q$ & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[nt:hQ]{p.~\pageref*{nt:hQ}}\\[4pt]
+$L$ & length of the smallest interval containing $S\cap H$ & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[nt:L]{p.~\pageref*{nt:L}}\\[4pt]
+$F_j(h)$, $\alpha_j$ & largest measure of an admissible set in an interval of length $h$ of generation $j$; its growth factor & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[nt:F]{p.~\pageref*{nt:F}}\\[4pt]
+$d$ & dimension in the last open problem & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[nt:dim]{p.~\pageref*{nt:dim}}\\[4pt]
+\end{longtable}}
+\end{document}
